@@ -1,0 +1,80 @@
+:root {
+  --bg: #f7f5f2;
+  --card: #ffffff;
+  --ink: #222222;
+  --muted: #6b6b6b;
+  --line: #dcd7d0;
+  --accent: #3b4a6b;
+  --accent-soft: #e7ebf3;
+  --ok: #2e7d4f;
+  --error: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#app { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+
+h1 { font-size: 1.6rem; margin: 0 0 12px; }
+h2 { font-size: 1.3rem; margin: 0 0 10px; }
+h3 { font-size: 1rem; margin: 22px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.card.text { max-width: 760px; margin-left: auto; margin-right: auto; }
+.note { color: var(--muted); font-size: .95rem; }
+.hidden { display: none !important; }
+.error { color: var(--error); font-weight: 600; }
+
+button { font: inherit; border-radius: 8px; padding: 10px 18px; cursor: pointer; border: 1px solid var(--accent); }
+button.primary { background: var(--accent); color: #fff; }
+button.secondary { background: #fff; color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- sorting ---------- */
+.sort-header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 12px; border-bottom: 1px solid var(--line); }
+.sort-header h2 { margin-bottom: 6px; }
+.status-line { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.status { color: var(--muted); }
+.status.ok { color: var(--ok); font-weight: 600; }
+
+.zone { border: 2px dashed var(--line); border-radius: 12px; background: var(--card); transition: border-color .15s, background .15s; }
+.zone.over, .zone.target:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.tray { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; min-height: 120px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.group { padding: 10px; min-height: 140px; cursor: default; }
+.group.new { display: flex; flex-direction: column; align-items: center; justify-content: center; border-style: dashed; }
+.group-title { font-weight: 600; margin-bottom: 6px; }
+.group-bottles { display: flex; flex-wrap: wrap; gap: 6px; }
+.empty { color: var(--muted); font-size: .9rem; margin: 6px; }
+
+.bottle { width: 92px; height: 92px; border-radius: 8px; border: 2px solid transparent; background: #fafafa; cursor: grab; user-select: none; overflow: hidden; }
+.bottle img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.bottle.selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.bottle.dragging { opacity: .4; }
+.bottle.static { cursor: zoom-in; }
+.group-bottles.small .bottle { width: 70px; height: 70px; }
+
+/* ---------- verbalization ---------- */
+.describe textarea { width: 100%; margin-top: 10px; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+
+/* ---------- questionnaire ---------- */
+.questionnaire { max-width: 760px; margin-left: auto; margin-right: auto; }
+.question { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+.question.invalid { border-color: var(--error); }
+.question legend { font-weight: 600; padding: 0 4px; }
+.option { display: block; margin: 4px 0; }
+.question input[type="text"], .question input[type="number"] { width: 100%; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-top: 4px; }
+.question input.other { margin-top: 6px; }
+
+/* ---------- preview ---------- */
+.preview { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 20; }
+.preview img { max-width: 80vw; max-height: 80vh; background: #fff; border-radius: 12px; }
